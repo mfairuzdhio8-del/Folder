@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multimedia App</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #111;
+  color: white;
+}
+header {
+  text-align: center;
+  padding: 20px;
+  background: #222;
+}
+.container {
+  padding: 20px;
+  display: grid;
+  gap: 20px;
+}
+.card {
+  background: #1e1e1e;
+  padding: 15px;
+  border-radius: 12px;
+}
+button {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+input, textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border-radius: 6px;
+  border: none;
+}
+img, video {
+  max-width: 100%;
+  margin-top: 10px;
+  border-radius: 10px;
+}
+#box {
+  width: 50px;
+  height: 50px;
+  background: cyan;
+  position: relative;
+}
+</style>
+</head>
+<body><header>
+  <h1>🎬 Multimedia App</h1>
+</header><div class="container">  <!-- TEXT -->  <div class="card">
+    <h2>Text</h2>
+    <textarea id="textInput" placeholder="Tulis sesuatu..."></textarea>
+    <p id="textOutput"></p>
+  </div>  <!-- AUDIO -->  <div class="card">
+    <h2>Audio</h2>
+    <button onclick="playAudio()">Play Sound</button>
+    <audio id="audio" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+  </div>  <!-- IMAGE -->  <div class="card">
+    <h2>Gambar</h2>
+    <input type="file" accept="image/*" onchange="loadImage(event)">
+    <img id="preview">
+  </div>  <!-- VIDEO -->  <div class="card">
+    <h2>Video</h2>
+    <input type="file" accept="video/*" onchange="loadVideo(event)">
+    <video id="video" controls></video>
+  </div>  <!-- ANIMATION -->  <div class="card">
+    <h2>Animasi</h2>
+    <button onclick="startAnimation()">Mulai Animasi</button>
+    <div id="box"></div>
+  </div></div><script>
+// TEXT
+document.getElementById("textInput").addEventListener("input", function() {
+  document.getElementById("textOutput").innerText = this.value;
+});
+
+// AUDIO
+function playAudio() {
+  document.getElementById("audio").play();
+}
+
+// IMAGE
+function loadImage(event) {
+  const img = document.getElementById("preview");
+  img.src = URL.createObjectURL(event.target.files[0]);
+}
+
+// VIDEO
+function loadVideo(event) {
+  const vid = document.getElementById("video");
+  vid.src = URL.createObjectURL(event.target.files[0]);
+}
+
+// ANIMATION
+function startAnimation() {
+  const box = document.getElementById("box");
+  let pos = 0;
+  const interval = setInterval(() => {
+    if (pos >= 300) {
+      clearInterval(interval);
+    } else {
+      pos++;
+      box.style.left = pos + "px";
+    }
+  }, 5);
+}
+</script></body>
+</html>
